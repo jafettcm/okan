@@ -1,0 +1,2009 @@
+﻿========= tabla terapia ================
+	#	Nombre	Tipo	Cotejamiento	Atributos	Nulo	Predeterminado	Comentarios	Extra	Acción
+	1	id_tipoterapia Primaria	int			No	Ninguna		AUTO_INCREMENT		
+	2	terapia	varchar(50)	utf8mb4_0900_ai_ci		No	Ninguna			
+
+========= tabla modalidad ================
+	#	Nombre	Tipo	Cotejamiento	Atributos	Nulo	Predeterminado	Comentarios	Extra	Acción
+	1	id_mod Primaria	int			No	Ninguna		AUTO_INCREMENT		
+	2	modalidad	varchar(50)	utf8mb4_0900_ai_ci		No	Ninguna		
+
+========= tabla frecuencia ================
+
+#	Nombre	Tipo	Cotejamiento	Atributos	Nulo	Predeterminado	Comentarios	Extra	Acción
+1	id_frec Primaria	int			No	Ninguna		AUTO_INCREMENT		
+2	frecuencia	varchar(50)	utf8mb4_0900_ai_ci		No	Ninguna		
+
+id_frec		frecuencia
+1		SEMANAL
+2		QUINCENAL
+3		MENSUAL
+
+========= tabla sesion ================
+id_desion	sesion
+1		SUBSECUENTE
+2		VALORACIÓN INICIAL
+3		EXTRAORDINARIA
+4		ÚNICA OCASIÓN
+
+========= tabla sede ================
+
+	#	Nombre	Tipo	Cotejamiento	Atributos	Nulo	Predeterminado	Comentarios	Extra	Acción
+	1	id_sede Primaria	int			No	Ninguna			
+	2	nombre_sede	varchar(100)	utf8mb4_0900_ai_ci		No	Ninguna			
+
+
+id_sede	nombre_sede
+1	AMBAS
+2	CHIAUTLA
+3	TEXCOCO
+
+
+========= tabla terapeuta ================
+
+	#	Nombre	Tipo	Cotejamiento	Atributos	Nulo	Predeterminado	Comentarios	Extra	Acción
+	1	id_terapeuta Primaria	int			No	Ninguna		AUTO_INCREMENT		
+	2	nombre_completo	varchar(255)	utf8mb4_0900_ai_ci		No	Ninguna			
+	3	fecha_nacimiento	date			Sí	NULL			
+	4	celular	varchar(10)	utf8mb4_0900_ai_ci		Sí	NULL			
+	5	telefono	varchar(10)	utf8mb4_0900_ai_ci		Sí	NULL				
+	6	direccion	text	utf8mb4_0900_ai_ci		Sí	NULL			
+	7	id_sede Índice	int			No	Ninguna			
+	8	fecha_ingreso	date			Sí	NULL			
+	9	id_contacto Índice	int			Sí	NULL			
+	10	email	text	utf8mb4_0900_ai_ci		No	Ninguna			
+	11	activo	tinyint			No	1			
+
+
+========= tabla paquete_sesion =========
+
+	#	Nombre	Tipo	Cotejamiento	Atributos	Nulo	Predeterminado	Comentarios	Extra	Acción
+	1	id_paquete_sesion Primaria	int			No	Ninguna		AUTO_INCREMENT	
+	2	id_paquete Índice	int			No	Ninguna			
+	3	id_sesion Índice	int			No	Ninguna			
+	4	orden	int			No	Ninguna			
+
+========= tabla paquete =========
+
+	#	Nombre	Tipo	Cotejamiento	Atributos	Nulo	Predeterminado	Comentarios	Extra	Acción
+	1	id_paquete Primaria	int			No	Ninguna		AUTO_INCREMENT	
+	2	nombre_paquete	varchar(100)	utf8mb4_0900_ai_ci		No	Ninguna			
+	3	descripcion	text	utf8mb4_0900_ai_ci		Sí	NULL			
+	4	costo_total	decimal(10,2)			No	Ninguna			
+	5	num_sesiones	int			No	Ninguna	Número total de sesiones que incluye el paquete		Cambiar Cambiar	Eliminar Eliminar	
+	6	incluye_valoracion	tinyint(1)			Sí	0	1 si incluye valoración inicial (sesión tipo 2)		
+	7	id_sede Índice	int			Sí	NULL	NULL para paquetes disponibles en todas las sedes			
+	8	activo	tinyint(1)			Sí	1			
+	9	fecha_creacion	datetime			Sí	CURRENT_TIMESTAMP		DEFAULT_GENERATED		
+	10	fecha_modificacion	datetime		on update CURRENT_TIMESTAMP	Sí	CURRENT_TIMESTAMP		DEFAULT_GENERATED ON UPDATE CURRENT_TIMESTAMP		
+	11	fecha_inicio	date			Sí	NULL			
+	12	fecha_fin	date			Sí	NULL			
+	13	todas_sedes	tinyint(1)			Sí	0	1=disponible en todas las sedes	
+
+========= tabla paciente_paquete =========
+
+	#	Nombre	Tipo	Cotejamiento	Atributos	Nulo	Predeterminado	Comentarios	Extra	Acción
+	1	id_paciente_paquete Primaria	int			No	Ninguna		AUTO_INCREMENT	
+	2	id_paciente Índice	int			No	Ninguna			
+	3	id_paquete Índice	int			No	Ninguna			
+	4	fecha_compra	date			No	Ninguna			
+	5	id_nota_venta Índice	int			Sí	NULL			
+	6	id_pago Índice	int			Sí	NULL			
+	7	sesiones_restantes	int			No	Ninguna			
+	8	activo	tinyint(1)			Sí	1	
+		
+========= tabla pagar =========
+
+	#	Nombre	Tipo	Cotejamiento	Atributos	Nulo	Predeterminado	Comentarios	Extra	Acción
+	1	id_pago Primaria	int			No	Ninguna		AUTO_INCREMENT	
+	2	id_origen Índice	int			No	Ninguna		
+	3	id_nota Índice	int			No	Ninguna			
+	4	id_paciente Índice	int			No	Ninguna			
+	5	id_terapeuta Índice	int			No	Ninguna			
+	6	id_cita Índice	int			No	Ninguna				
+	7	id_sede	int			No	Ninguna				
+	8	efectivo	decimal(10,2)			Sí	0.00			
+	9	tarjetad	decimal(10,2)			Sí	0.00			
+	10	tarjetac	decimal(10,2)			Sí	0.00			
+	11	transferencia	decimal(10,2)			Sí	0.00			
+	12	referenciad	varchar(50)	utf8mb4_0900_ai_ci		Sí	NULL			
+	13	referenciac	varchar(50)	utf8mb4_0900_ai_ci		Sí	NULL			
+	14	referenciat	varchar(50)	utf8mb4_0900_ai_ci		Sí	NULL			
+	15	total_pago	decimal(10,2)			No	Ninguna			
+	16	iva	decimal(10,2)			Sí	0.00				
+	17	facturar	tinyint(1)			Sí	0			
+	18	fecha	datetime			Sí	CURRENT_TIMESTAMP		DEFAULT_GENERATED
+	19	activo	tinyint			No	1				
+
+
+========= Tabla cita ===========
+
+	#	Nombre	Tipo	Cotejamiento	Atributos	Nulo	Predeterminado	Comentarios	Extra	Acción
+	1	id_cita Primaria	int			No	Ninguna		AUTO_INCREMENT	
+	2	id_terapeuta Índice	int			No	Ninguna			
+	3	id_paciente Índice	int			No	Ninguna			
+	4	id_sede Índice	int			No	Ninguna			
+	5	fecha	date			No	Ninguna				
+	6	id_hora Índice	int			No	Ninguna			
+	7	id_frec Índice	int			No	Ninguna			
+	8	id_tipoterapia Índice	int			No	Ninguna			
+	9	id_mod Índice	int			No	Ninguna			
+	10	costo	decimal(10,2)			No	Ninguna			
+	11	id_motivo	int			Sí	NULL			
+	12	motivo	text	utf8mb4_0900_ai_ci		Sí	NULL			
+	13	id_estadoc Índice	int			No	Ninguna			
+	14	id_sesion Índice	int			Sí	NULL			
+	15	id_nota	int			No	Ninguna				
+	16	disponible	tinyint(1)			No	0	Checkbox de disponibilidad (0=no, 1=si)
+	17	id_cita_original	int			No	Ninguna			
+
+========= tabla nota_venta ===========
+
+	#	Nombre	Tipo	Cotejamiento	Atributos	Nulo	Predeterminado	Comentarios	Extra	Acción
+	1	id_nota Primaria	int			No	Ninguna		AUTO_INCREMENT	
+	2	id_sede Índice	int			No	Ninguna			
+	3	id_cita	int			No	Ninguna				
+	4	fecha	date			No	Ninguna				
+	5	id_hora Índice	int			No	Ninguna			
+	6	id_paciente Índice	int			No	Ninguna			
+	7	id_terapeuta Índice	int			No	Ninguna			
+	8	id_sesion Índice	int			No	Ninguna			
+	9	id_mod Índice	int			No	Ninguna			
+	10	id_frec Índice	int			No	Ninguna			
+	11	id_tipoterapia Índice	int			No	Ninguna			
+	12	costo	decimal(10,2)			No	Ninguna			
+	13	id_motivo	int			No	Ninguna			
+	14	motivo	text	utf8mb4_0900_ai_ci		Sí	NULL			
+	15	id_estadonv Índice	int			No	1			
+	16	mostrar_en_listado	tinyint(1)			Sí	0			
+
+========= tabla estado_cita ===========
+
+id_estadoc	estadoc
+1		PENDIENTE
+2		CONFIRMADA
+3		CANCELADA
+4		REAGENDADA
+5		COMPLETA
+========= tabla estado_nv ==========
+
+id_estadonv	estadonv
+1		ACTIVA
+2		CANCELADA
+3		COBRADA
+4		PENALIZADA
+6		PENALIZADA
+
+========= tabla anticipo =============
+
+	#	Nombre	Tipo	Cotejamiento	Atributos	Nulo	Predeterminado	Comentarios	Extra	Acción
+	1	id_anticipo Primaria	int			No	Ninguna		AUTO_INCREMENT	
+	2	id_paciente	int			No	Ninguna			
+	3	id_origen	int			No	Ninguna			
+	4	referencia	varchar(50)	utf8mb4_0900_ai_ci		No	Ninguna			
+	5	efectivo	decimal(10,2)			Sí	0.00			
+	6	tarjetac	decimal(10,2)			Sí	0.00			
+	7	referenciac	varchar(50)	utf8mb4_0900_ai_ci		Sí	NULL			
+	8	tarjetad	decimal(10,2)			Sí	0.00			
+	9	referenciad	varchar(50)	utf8mb4_0900_ai_ci		Sí	NULL			
+	10	transferencia	decimal(10,2)			Sí	0.00			
+	11	referenciat	varchar(50)	utf8mb4_0900_ai_ci		Sí	NULL			
+	12	total	decimal(10,2)			Sí	0.00			
+	13	id_pago Índice	int			Sí	NULL			
+	14	id_nota Índice	int			Sí	NULL			
+	15	fecha	date			Sí	curdate()		DEFAULT_GENERATED	
+	16	activo	tinyint(1)			Sí	1			
+
+========= tabla adeudo ===============
+
+	#	Nombre	Tipo	Cotejamiento	Atributos	Nulo	Predeterminado	Comentarios	Extra	Acción
+	1	id_adeudo Primaria	int			No	Ninguna		AUTO_INCREMENT	
+	2	id_paciente Índice	int			No	Ninguna			
+	3	id_nota	int			No	Ninguna				
+	4	id_pago	int			No	Ninguna				
+	5	fecha	date			No	Ninguna				
+	6	id_origen Índice	int			No	Ninguna			
+	7	referencia	varchar(50)	utf8mb4_0900_ai_ci		No	Ninguna			
+	8	monto	decimal(10,2)			No	Ninguna			
+	9	activo	tinyint(1)			No	1			
+
+========= tabla origen =============
+id_origen	origen
+1		NOTA DE VENTA
+2		CITA
+3		PENALIZACION
+4		ADEUDO
+
+========== tabla terapia ========
+
+id_tipoterapia	terapia
+8		SEXOLOGIA
+1		INFANTIL
+3		PAREJA
+4		ADOLESCENTE
+6		ADULTO
+7		TANATOLOGIA
+
+============= Includes/conexion.php =====================
+
+<?php
+// conexion.php
+
+$host = "localhost";
+$user = "root";     // Por defecto en WAMP
+$pass = "";         // Sin contraseña por defecto
+$db   = "bdokan";    // Nombre de la base de datos
+
+$conn = new mysqli($host, $user, $pass, $db);
+
+if ($conn->connect_error) {
+    die("Error de conexión: " . $conn->connect_error);
+}
+?>
+
+============= Includes/dreamweaver_fix.php ==============
+
+<?php
+// Solución definitiva para problemas de Dreamweaver
+function dw_redirect($url) {
+    if (strpos($_SERVER['HTTP_USER_AGENT'] ?? '', 'Dreamweaver') !== false) {
+        echo "<script>window.location.href='$url';</script>";
+        exit();
+    } else {
+        header("Location: $url");
+        exit();
+    }
+}
+
+function dw_session_start() {
+    $isDW = (strpos($_SERVER['HTTP_USER_AGENT'] ?? '', 'Dreamweaver') !== false;
+    
+    if ($isDW) {
+        ini_set('session.use_only_cookies', '0');
+        ini_set('session.use_trans_sid', '1');
+    }
+    
+    session_start();
+}
+?>
+
+============= Includes/filtrado_datos.php ===============
+
+<?php
+// No necesitas session_start() aquí porque ya fue iniciada en seguridad.php
+include 'conexion.php';
+
+$id_sede_usuario = $_SESSION['id_sede'] ?? null;
+$es_admin = $_SESSION['es_admin'] ?? false;
+
+if ($id_sede_usuario === null) {
+    header("Location: login.php");
+    exit();
+}
+
+function filtrar_input($data) {
+    if (is_array($data)) {
+        return array_map('filtrar_input', $data);
+    } else {
+        return htmlspecialchars(stripslashes(trim($data)));
+    }
+}
+
+function getFilterWhereClause($tabla_con_sede = true) {
+    global $id_sede_usuario, $es_admin;
+
+    if (!$tabla_con_sede) return ""; // Tabla sin sede
+    if ($es_admin || $id_sede_usuario == 1) return ""; // Todos o Admin
+    
+    return " WHERE id_sede = $id_sede_usuario";
+}
+?>
+
+============= Includes/menu.php =========================
+
+<?php include __DIR__ . '/seguridad.php'; ?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Okan - Centro de Psicología</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 11px;
+            background-color: #f8f9fa;
+        }
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 220px;
+            height: 100vh;
+            background-color: #f1f1f1;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+        }
+        .sidebar-header {
+            padding: 15px 10px;
+            text-align: center;
+            background-color: rgba(214, 51, 132, 0.1);
+            border-bottom: 1px solid #ddd;
+        }
+        .sidebar-header h5 {
+            color: #d63384;
+            margin: 0;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .sidebar-header small {
+            display: block;
+            font-size: 9px;
+            color: #666;
+            margin-top: 3px;
+        }
+        .menu-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 10px 5px;
+        }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            margin: 3px 5px;
+            font-size: 11px;
+            border-radius: 4px;
+            color: #333;
+            background-color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: 0.3s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .nav-link i.bi {
+            margin-right: 10px;
+            font-size: 13px;
+            color: #555;
+            width: 16px;
+            text-align: center;
+        }
+        .nav-link:hover {
+            background-color: #e8e8e8;
+            color: #d63384;
+            transform: translateX(3px);
+        }
+        .nav-link.active,
+        .nav-link.active:hover {
+            background-color: #d63384;
+            color: #fff !important;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(214, 51, 132, 0.3);
+        }
+        .nav-link.active i.bi {
+            color: white;
+        }
+        .submenu {
+            list-style: none;
+            margin: 5px 5px 15px 5px;
+            padding: 5px 0;
+            background-color: #e9e9e9;
+            border-radius: 4px;
+            border-left: 3px solid #d63384;
+            padding-left: 10px;
+        }
+        .submenu .nav-link {
+            padding: 8px 10px 8px 20px;
+            font-size: 10px;
+            background: transparent;
+            box-shadow: none;
+            margin: 0;
+        }
+        .submenu .nav-link:hover {
+            background-color: #dcdcdc;
+            color: #333 !important;
+        }
+        .submenu .nav-link.active {
+            background-color: rgba(214, 51, 132, 0.2);
+            color: #d63384 !important;
+            font-weight: bold;
+        }
+        .admin-separator {
+            border-top: 1px solid #ccc;
+            margin: 15px 0 10px;
+            position: relative;
+        }
+        .admin-separator::after {
+            content: "ADMINISTRACIÓN";
+            position: absolute;
+            top: -8px;
+            left: 15px;
+            background: #f1f1f1;
+            font-size: 9px;
+            color: #888;
+            font-weight: bold;
+            padding: 0 5px;
+        }
+        .btn-magenta {
+            background-color: #d63384;
+            color: #fff;
+            border: none;
+            font-weight: bold;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 15px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 11px;
+            box-shadow: 0 2px 5px rgba(214, 51, 132, 0.2);
+        }
+        .btn-magenta i {
+            margin-right: 8px;
+        }
+        .btn-magenta:hover {
+            background-color: #c02874;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(214, 51, 132, 0.3);
+        }
+        .main-content {
+            margin-left: 100px;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .admin-only {
+            display: none;
+        }
+        body.is-admin .admin-only {
+            display: block;
+        }
+    </style>
+</head>
+<body class="<?php echo $_SESSION['es_admin'] ? 'is-admin' : ''; ?>">
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h5>Okan</h5>
+            <small>Centro de Psicología</small>
+        </div>
+
+        <div class="menu-container">
+            <ul class="nav flex-column px-2">
+                <li class="nav-item"><a class="nav-link" href="/okan/index.php"><i class="bi bi-house-door"></i> Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="/okan/calendario.php"><i class="bi bi-calendar"></i> Calendario</a></li>
+                <li class="nav-item"><a class="nav-link" href="/okan/listado_cita.php"><i class="bi bi-journal-check"></i> Citas</a></li>
+                <li class="nav-item"><a class="nav-link" href="/okan/listado_nota_venta.php"><i class="bi bi-receipt"></i> Nota de venta</a></li>
+                <li class="nav-item"><a class="nav-link" href="/okan/listado_facturar.php"><i class="bi bi-file-earmark-text"></i> Por facturar</a></li>
+                <li class="nav-item"><a class="nav-link" href="/okan/listado_prospectos.php"><i class="bi bi-file-earmark-text"></i> Prospectos</a></li>
+                <li class="nav-item"><a class="nav-link" href="/okan/listado_paciente.php"><i class="bi bi-person"></i> Paciente</a></li>
+                <li class="nav-item"><a class="nav-link" href="/okan/listado_terapeuta.php"><i class="bi bi-person-vcard"></i> Terapeuta</a></li>
+
+                <!-- SOLO ADMIN -->
+                <div class="admin-only">
+                    <div class="admin-separator"></div>
+                    <li class="nav-item">
+                        <a class="nav-link"><i class="bi bi-folder"></i> Catálogos</a>
+                        <ul class="submenu">
+                            <li class="nav-item"><a class="nav-link" href="/okan/listado_adeudos.php">Adeudos</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/okan/listado_anticipos.php">Anticipos</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/okan/listado_frecuencia.php">Frecuencia</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/okan/listado_fuente.php">Fuente</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/okan/listado_modalidad.php">Modalidad</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/okan/nota_venta.php">Nota de venta</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/okan/listado_regimen.php">Régimen</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/okan/listado_sede.php">Sede</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/okan/listado_terapia.php">Terapia</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/okan/listado_usuarios.php">Usuarios</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/okan/listado_usocfdi.php">Uso CFDI</a></li>
+                        </ul>
+                    </li>
+                </div>
+            </ul>
+
+            <div class="mt-auto">
+                <a href="/okan/logout.php" class="btn-magenta"><i class="bi bi-box-arrow-left"></i> Cerrar Sesión</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <!-- Contenido principal de cada página -->
+
+
+============= Includes/seguridad.php ====================
+
+<?php
+// conexion.php
+
+$host = "localhost";
+$user = "root";     // Por defecto en WAMP
+$pass = "";         // Sin contraseña por defecto
+$db   = "bdokan";    // Nombre de la base de datos
+
+$conn = new mysqli($host, $user, $pass, $db);
+
+if ($conn->connect_error) {
+    die("Error de conexión: " . $conn->connect_error);
+}
+?>
+
+==================== alta_paquete.php =========================
+<?php
+include 'includes/seguridad.php';
+include 'includes/filtrado_datos.php';
+include 'includes/conexion.php';
+
+$sql_sedes = "SELECT id_sede, nombre_sede FROM sede ORDER BY nombre_sede ASC";
+$result_sedes = $conn->query($sql_sedes);
+$sedes = $result_sedes ? $result_sedes->fetch_all(MYSQLI_ASSOC) : [];
+?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Alta de Paquete</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+    <style>
+        .page-title {
+            color: #d63384;
+            font-weight: 600;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .form-control-sm {
+            height: calc(1.5em + 0.5rem + 2px);
+            padding: 0.25rem 0.5rem;
+            font-size: .875rem;
+            border-radius: 0.2rem;
+        }
+    </style>
+</head>
+<body>
+<?php include 'includes/menu.php'; ?>
+
+<div class="main-content">
+    <h2 class="page-title"><i class="bi bi-box-seam"></i> Alta de Paquete</h2>
+
+    <div class="card p-4">
+        <form action="acciones_paquete.php" method="POST">
+            <input type="hidden" name="accion" value="crear">
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="nombre_paquete" class="form-label">Nombre del Paquete</label>
+                    <input type="text" class="form-control form-control-sm" id="nombre_paquete" name="nombre_paquete" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="costo_total" class="form-label">Costo Total</label>
+                    <input type="number" class="form-control form-control-sm" id="costo_total" name="costo_total" step="0.01" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="num_sesiones" class="form-label">Número de Sesiones</label>
+                    <input type="number" class="form-control form-control-sm" id="num_sesiones" name="num_sesiones" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="id_sede" class="form-label">Sede</label>
+                    <select class="form-select form-select-sm" id="id_sede" name="id_sede">
+                        <option value="" selected>Todas las Sedes</option>
+                        <?php foreach ($sedes as $sede): ?>
+                            <?php if ($sede['id_sede'] != 1): ?>
+                                <option value="<?= $sede['id_sede'] ?>"><?= htmlspecialchars($sede['nombre_sede']) ?></option>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label for="descripcion" class="form-label">Descripción</label>
+                    <textarea class="form-control form-control-sm" id="descripcion" name="descripcion" rows="3"></textarea>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success"><i class="bi bi-save"></i> Guardar Paquete</button>
+                <a href="listado_paquete.php" class="btn btn-secondary"><i class="bi bi-arrow-left-circle"></i> Volver</a>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+============================ pagar.php =========================<?php
+include 'includes/seguridad.php';
+include 'includes/filtrado_datos.php';
+include 'includes/conexion.php';
+
+$id_nota_venta = $_GET['id'] ?? null;
+if (!$id_nota_venta || !is_numeric($id_nota_venta)) {
+    $_SESSION['mensaje'] = ['tipo' => 'danger', 'texto' => 'ID de Nota de Venta no válido.'];
+    header("Location: listado_nota_venta.php");
+    exit();
+}
+
+$sql_nota = "SELECT nv.*,
+                    p.nombre_completo AS paciente_nombre,
+                    t.nombre_completo AS terapeuta_nombre,
+                    s.nombre_sede AS sede_nombre,
+                    h.hora AS hora_cita,
+                    ts.terapia AS tipo_terapia,
+                    f.frecuencia AS frecuencia_nombre,
+                    m.modalidad AS modalidad_nombre,
+                    ses.sesion AS tipo_sesion
+                    FROM nota_venta nv
+             LEFT JOIN paciente p ON nv.id_paciente = p.id_paciente
+             LEFT JOIN terapeuta t ON nv.id_terapeuta = t.id_terapeuta
+             LEFT JOIN sede s ON nv.id_sede = s.id_sede
+             LEFT JOIN horario h ON nv.id_hora = h.id_hora
+             LEFT JOIN terapia ts ON nv.id_tipoterapia = ts.id_tipoterapia
+             LEFT JOIN frecuencia f ON nv.id_frec = f.id_frec
+             LEFT JOIN modalidad m ON nv.id_mod = m.id_mod
+             LEFT JOIN sesion ses ON nv.id_sesion = ses.id_desion
+             WHERE nv.id_nota = ?";
+$stmt_nota = $conn->prepare($sql_nota);
+$stmt_nota->bind_param("i", $id_nota_venta);
+$stmt_nota->execute();
+$resultado_nota = $stmt_nota->get_result();
+$nota_venta = $resultado_nota->fetch_assoc();
+if (!$nota_venta) {
+    $_SESSION['mensaje'] = ['tipo' => 'danger', 'texto' => 'Nota de Venta no encontrada.'];
+    header("Location: listado_nota_venta.php");
+    exit();
+}
+
+$id_paciente = $nota_venta['id_paciente'];
+$id_terapeuta = $nota_venta['id_terapeuta'];
+$fecha_nota = $nota_venta['fecha'];
+$id_sesion = $nota_venta['id_sesion'];
+
+$sql_adeudos = "SELECT SUM(monto) AS total_adeudos FROM adeudo WHERE id_paciente = ? AND activo = 1";
+$stmt_adeudos = $conn->prepare($sql_adeudos);
+$stmt_adeudos->bind_param("i", $id_paciente);
+$stmt_adeudos->execute();
+$total_adeudos = $stmt_adeudos->get_result()->fetch_assoc()['total_adeudos'] ?? 0;
+$sql_anticipos = "SELECT SUM(total) AS total_anticipos FROM anticipo WHERE id_paciente = ? AND activo = 1";
+$stmt_anticipos = $conn->prepare($sql_anticipos);
+$stmt_anticipos->bind_param("i", $id_paciente);
+$stmt_anticipos->execute();
+$total_anticipos = $stmt_anticipos->get_result()->fetch_assoc()['total_anticipos'] ?? 0;
+
+$sql_paquetes = "SELECT id_paquete, nombre_paquete, costo_total FROM paquete WHERE activo = 1";
+$result_paquetes = $conn->query($sql_paquetes);
+$paquetes = $result_paquetes ? $result_paquetes->fetch_all(MYSQLI_ASSOC) : [];
+
+// Reemplaza esta sección del código:
+$es_subsecuente = ($id_sesion == 1);
+$proxima_cita_info = [
+    'fecha' => null,
+    'hora' => null,
+    'encontrada' => false,
+    'es_subsecuente' => $es_subsecuente
+];
+
+if ($es_subsecuente) {
+    $proxima_cita_info['fecha'] = date('Y-m-d', strtotime('+7 days', strtotime($fecha_nota)));
+    $proxima_cita_info['hora'] = $nota_venta['hora_cita'];
+    $proxima_cita_info['encontrada'] = true;
+} else {
+    $sql_proxima_cita = "SELECT c.fecha, h.hora
+                         FROM cita c
+                         LEFT JOIN horario h ON c.id_hora = h.id_hora
+                         WHERE c.id_terapeuta = ? 
+                         AND c.id_paciente = ? 
+                         AND c.id_estadoc = 1 
+                         AND c.fecha > ?
+                         ORDER BY c.fecha, c.id_hora ASC
+                         LIMIT 1";
+    $stmt_proxima = $conn->prepare($sql_proxima_cita);
+    $fecha_busqueda = date('Y-m-d', strtotime('+1 day', strtotime($fecha_nota)));
+    $stmt_proxima->bind_param("iis", $id_terapeuta, $id_paciente, $fecha_busqueda);
+    $stmt_proxima->execute();
+    $resultado_proxima = $stmt_proxima->get_result();
+    if ($cita = $resultado_proxima->fetch_assoc()) {
+        $proxima_cita_info['fecha'] = $cita['fecha'];
+        $proxima_cita_info['hora'] = $cita['hora'];
+        $proxima_cita_info['encontrada'] = true;
+    }
+}
+
+// Por esta nueva versión:
+$es_subsecuente = ($id_sesion == 1);
+$proxima_cita_info = [
+    'fecha' => null,
+    'hora' => null,
+    'encontrada' => false,
+    'es_subsecuente' => $es_subsecuente
+];
+
+if ($es_subsecuente) {
+    $proxima_cita_info['fecha'] = date('Y-m-d', strtotime('+7 days', strtotime($fecha_nota)));
+    $proxima_cita_info['hora'] = $nota_venta['hora_cita'];
+    $proxima_cita_info['encontrada'] = true;
+} else {
+    // Buscar citas pendientes para el mismo paciente y terapeuta
+    $sql_proxima_cita = "SELECT c.fecha, h.hora
+                         FROM cita c
+                         LEFT JOIN horario h ON c.id_hora = h.id_hora
+                         WHERE c.id_terapeuta = ? 
+                         AND c.id_paciente = ? 
+                         AND c.id_estadoc = 1 
+                         AND c.fecha >= ?
+                         ORDER BY c.fecha, c.id_hora ASC
+                         LIMIT 1";
+    $stmt_proxima = $conn->prepare($sql_proxima_cita);
+    $stmt_proxima->bind_param("iis", $id_terapeuta, $id_paciente, $fecha_nota);
+    $stmt_proxima->execute();
+    $resultado_proxima = $stmt_proxima->get_result();
+    if ($cita = $resultado_proxima->fetch_assoc()) {
+        $proxima_cita_info['fecha'] = $cita['fecha'];
+        $proxima_cita_info['hora'] = $cita['hora'];
+        $proxima_cita_info['encontrada'] = true;
+    }
+}
+
+$costo_base_original = $nota_venta['costo'];
+$total_a_pagar = $costo_base_original - $total_anticipos + $total_adeudos;
+$total_a_pagar = max(0, $total_a_pagar);
+?>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagar Nota de Venta - Okan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --color-magenta: #d63384;
+            --color-magenta-light: #f8d7e6;
+            --color-magenta-dark: #a92a69;
+            --color-gray-light: #f8f9fa;
+            --color-gray-medium: #e9ecef;
+            --color-gray-dark: #6c757d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-gray-light);
+            font-size: 14px;
+        }
+
+        .main-content {
+            margin-left: 220px;
+            padding: 20px;
+        }
+
+        .page-title {
+            color: var(--color-magenta);
+            font-weight: 600;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            background: linear-gradient(to right, var(--color-magenta), var(--color-magenta-dark));
+            color: white;
+            border-radius: 10px 10px 0 0 !important;
+            padding: 15px 20px;
+            border: none;
+        }
+
+        .info-badge {
+            background-color: var(--color-magenta-light);
+            color: var(--color-magenta-dark);
+            border-radius: 20px;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        .detail-row {
+            display: flex;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--color-gray-medium);
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--color-magenta-dark);
+            width: 150px;
+            flex-shrink: 0;
+        }
+
+        .detail-value {
+            color: var(--color-gray-dark);
+            flex-grow: 1;
+        }
+
+        .btn-magenta {
+            background-color: var(--color-magenta);
+            border-color: var(--color-magenta);
+            color: white;
+            font-weight: 600;
+            font-size: 11px; /* Botón más pequeño */
+        }
+
+        .btn-magenta:hover {
+            background-color: var(--color-magenta-dark);
+            border-color: var(--color-magenta-dark);
+            color: white;
+        }
+        
+        .btn-amarillo {
+            background-color: #ffc107;
+            border-color: #ffc107;
+            color: #212529;
+            font-weight: 600;
+            font-size: 11px;
+            font-family: Verdana, sans-serif;
+        }
+        
+        .btn-amarillo:hover {
+            background-color: #e0a800;
+            border-color: #e0a800;
+            color: #212529;
+        }
+        
+        .btn-gris-oscuro {
+            background-color: #343a40;
+            border-color: #343a40;
+            color: #fff;
+            font-weight: 600;
+            font-size: 14px; /* Botón más grande, tamaño estándar */
+        }
+        
+        .btn-gris-oscuro:hover {
+            background-color: #23272b;
+            border-color: #23272b;
+            color: #fff;
+        }
+
+        .form-control, .form-select {
+            font-size: 14px;
+        }
+
+        .payment-row {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-end;
+            margin-bottom: 1rem;
+        }
+
+        .disabled-option {
+            color: #ccc;
+        }
+
+        .section-title {
+            color: var(--color-magenta);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+        }
+
+        .alert-custom {
+            background-color: var(--color-gray-medium);
+            border-color: var(--color-gray-medium);
+            color: var(--color-gray-dark);
+        }
+        
+        .footer-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        footer-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.footer-buttons .btn-gris-oscuro {
+    font-size: 11px; /* Texto más pequeño para Cancelar */
+    padding: 8px 12px; /* Ajuste de padding */
+}
+
+.footer-buttons .btn-magenta {
+    font-size: 14px; /* Texto más grande para Guardar */
+    padding: 10px 20px; /* Ajuste de padding */
+}
+    </style>
+</head>
+<body>
+<?php include 'includes/menu.php'; ?>
+<div class="main-content">
+    <h2 class="page-title">
+        <i class="bi bi-wallet2"></i> Pagar Nota de Venta #<?= htmlspecialchars($id_nota_venta) ?>
+    </h2>
+    <?php if (isset($_SESSION['mensaje'])): ?>
+        <div class="alert alert-<?= $_SESSION['mensaje']['tipo'] ?> alert-dismissible fade show">
+            <?= $_SESSION['mensaje']['texto'] ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        <?php unset($_SESSION['mensaje']); ?>
+    <?php endif; ?>
+
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">
+                <i class="bi bi-file-earmark-text"></i> Detalles de la Nota de Venta
+            </h5>
+            <?php if (!$proxima_cita_info['encontrada']): ?>
+    <a href="alta_cita.php?id_paciente=<?= htmlspecialchars($id_paciente) ?>&id_terapeuta=<?= htmlspecialchars($id_terapeuta) ?>" class="btn btn-sm btn-amarillo">
+        <i class="bi bi-plus-circle"></i> Crear Cita
+    </a>
+<?php endif; ?>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="detail-row">
+                        <div class="detail-label">Paciente:</div>
+                        <div class="detail-value">
+                            <?= htmlspecialchars($nota_venta['paciente_nombre'] ?? 'No especificado') ?>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Terapeuta:</div>
+                        <div class="detail-value">
+                            <?= htmlspecialchars($nota_venta['terapeuta_nombre'] ?? 'No asignado') ?>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Fecha:</div>
+                        <div class="detail-value">
+                            <?= htmlspecialchars($nota_venta['fecha'] ? date('d/m/Y', strtotime($nota_venta['fecha'])) : 'No especificada') ?>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Hora:</div>
+                        <div class="detail-value">
+                            <?= htmlspecialchars($nota_venta['hora_cita'] ?? 'No especificada') ?>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="detail-row">
+                        <div class="detail-label">Sede:</div>
+                        <div class="detail-value">
+                            <?= htmlspecialchars($nota_venta['sede_nombre'] ?? 'No especificada') ?>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Terapia:</div>
+                        <div class="detail-value">
+                            <?= htmlspecialchars($nota_venta['tipo_terapia'] ?? 'No especificada') ?>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Modalidad:</div>
+                        <div class="detail-value">
+                            <?= htmlspecialchars($nota_venta['modalidad_nombre'] ?? 'No especificada') ?>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Sesión:</div>
+                        <div class="detail-value">
+                            <?= htmlspecialchars($nota_venta['tipo_sesion'] ?? 'No especificada') ?>
+                            <?php if ($es_subsecuente): ?>
+                                <span class="info-badge"><i class="bi bi-arrow-repeat"></i> Subsecuente</span>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <?php if (!empty($nota_venta['motivo'])): ?>
+                <div class="mt-3">
+                    <div class="detail-label">Motivo:</div>
+                    <div class="alert alert-custom p-2">
+                        <?= htmlspecialchars($nota_venta['motivo']) ?>
+                    </div>
+                </div>
+            <?php endif; ?>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="bi bi-calendar-check"></i> Próxima Cita
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-12">
+                    <?php if ($proxima_cita_info['encontrada']): ?>
+                        <div class="alert alert-success py-2">
+                            <i class="bi bi-info-circle-fill"></i>
+                            <?php if ($proxima_cita_info['es_subsecuente']): ?>
+                                Cita subsecuente generada para el <strong><?= date('d/m/Y', strtotime($proxima_cita_info['fecha'])) ?></strong> con horario de <strong><?= htmlspecialchars($proxima_cita_info['hora']) ?></strong>.
+                            <?php else: ?>
+                                No existe cita subsecuente, pero la próxima cita generada es el <strong><?= date('d/m/Y', strtotime($proxima_cita_info['fecha'])) ?></strong> con horario de <strong><?= htmlspecialchars($proxima_cita_info['hora']) ?></strong>.
+                            <?php endif; ?>
+                        </div>
+                        <input type="hidden" name="proxima_cita_confirmada" id="proxima_cita_confirmada" value="1">
+                    <?php else: ?>
+                        <div class="alert alert-danger py-2">
+                            <i class="bi bi-exclamation-triangle-fill"></i> No existe una cita pendiente generada para este paciente y terapeuta.
+                        </div>
+                        <input type="hidden" name="proxima_cita_confirmada" id="proxima_cita_confirmada" value="0">
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="bi bi-cash-stack"></i> Información de Pago
+            </h5>
+        </div>
+        <div class="card-body">
+            <form id="payment_form" action="actionspagar/pagar_nota.php" method="POST">
+                <input type="hidden" name="accion" value="guardar_pago">
+                <input type="hidden" name="id_nota_venta" value="<?= htmlspecialchars($id_nota_venta) ?>">
+                <input type="hidden" name="id_paciente" value="<?= htmlspecialchars($id_paciente) ?>">
+                <input type="hidden" name="id_terapeuta" value="<?= htmlspecialchars($id_terapeuta) ?>">
+                <input type="hidden" name="costo_original" id="costo_original_hidden" value="<?= htmlspecialchars($nota_venta['costo']) ?>">
+                <input type="hidden" name="total_adeudos" id="total_adeudos_hidden" value="<?= htmlspecialchars($total_adeudos) ?>">
+                <input type="hidden" name="total_anticipos" value="<?= htmlspecialchars($total_anticipos) ?>">
+                <h5 class="section-title">
+                    <i class="bi bi-calculator"></i> Resumen Financiero
+                </h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-3">
+                        <label class="form-label text-muted">Costo Base</label>
+                        <input type="text" class="form-control form-control-sm" id="costo_base_display" value="$<?= number_format($costo_base_original, 2) ?>" disabled>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label text-muted">Anticipos Activos</label>
+                        <input type="text" class="form-control form-control-sm" value="$<?= number_format($total_anticipos, 2) ?>" disabled>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label text-muted">Adeudos Activos</label>
+                        <input type="text" class="form-control form-control-sm" value="$<?= number_format($total_adeudos, 2) ?>" disabled>
+                    </div>
+                     <div class="col-md-3">
+                        <label for="total_a_pagar_display" class="form-label">Total a Pagar</label>
+                        <input type="text" class="form-control form-control-sm" id="total_a_pagar_display" value="$<?= number_format($total_a_pagar, 2) ?>" disabled>
+                        <input type="hidden" id="total_a_pagar_hidden" name="total_a_pagar" value="<?= htmlspecialchars($total_a_pagar) ?>">
+                    </div>
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label for="id_paquete" class="form-label">Paquete</label>
+                        <select class="form-select form-select-sm" id="id_paquete" name="id_paquete">
+                            <option value="">Seleccionar Paquete</option>
+                            <?php foreach ($paquetes as $paquete): ?>
+                                <option value="<?= htmlspecialchars($paquete['id_paquete']) ?>" data-costo_total="<?= htmlspecialchars($paquete['costo_total']) ?>">
+                                    <?= htmlspecialchars($paquete['nombre_paquete']) ?> ($<?= number_format($paquete['costo_total'], 2) ?>)
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <h5 class="section-title">
+                    <i class="bi bi-credit-card"></i> Métodos de Pago
+                </h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div class="form-check form-check-inline mt-4">
+                            <input class="form-check-input" type="checkbox" id="aplicar_iva" name="aplicar_iva" value="1">
+                            <label class="form-check-label" for="aplicar_iva">Facturar (IVA 16%)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="single_payment_container" style="display:none;">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label for="metodo_pago" class="form-label">Método de Pago</label>
+                            <select class="form-select form-select-sm" id="metodo_pago" name="metodo_pago[]" required>
+                                <option value="Efectivo">Efectivo</option>
+                                <option value="Transferencia">Transferencia</option>
+                                <option value="Credito">Crédito</option>
+                                <option value="Debito">Débito</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="monto_pago" class="form-label">Monto de Pago</label>
+                            <input type="number" step="0.01" class="form-control form-control-sm" id="monto_pago" name="monto_pago[]" value="<?= number_format($total_a_pagar, 2, '.', '') ?>" required readonly>
+                        </div>
+                        <div class="col-md-6" id="referencia_group">
+                            <label for="referencia" class="form-label">Referencia del Pago</label>
+                            <input type="text" class="form-control form-control-sm" id="referencia" name="referencia[]">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="multi_payment_container">
+                    <div id="payment_rows_container">
+                        <div class="payment-row row align-items-end" data-index="0">
+                            <div class="col-md-3">
+                                <label class="form-label">Método</label>
+                                <select class="form-select form-select-sm metodo-pago-multi" name="metodo_pago_multi[0]" required>
+                                    <option value="" disabled selected>Seleccione</option>
+                                    <option value="Efectivo">Efectivo</option>
+                                    <option value="Transferencia">Transferencia</option>
+                                    <option value="Credito">Crédito</option>
+                                    <option value="Debito">Débito</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Monto</label>
+                                <input type="number" step="0.01" class="form-control form-control-sm monto-pago-multi" name="monto_pago_multi[0]" required>
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label">Referencia</label>
+                                <input type="text" class="form-control form-control-sm referencia-multi" name="referencia_multi[0]">
+                            </div>
+                            <div class="col-md-1 text-end">
+                                <button type="button" class="btn btn-sm btn-outline-danger remove-payment-row" style="display:none;"><i class="bi bi-x-circle"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-primary mt-2" id="add_payment_row"><i class="bi bi-plus-circle"></i> Agregar Pago</button>
+                </div>
+                
+                <hr class="my-4">
+                
+                <div class="footer-buttons">
+    <a href="#" onclick="confirmarCancelacion(<?= htmlspecialchars($id_nota_venta) ?>)" class="btn btn-outline-danger">
+        <i class="bi bi-x-circle"></i> Cancelar Proceso
+    </a>
+
+                    <button type="submit" class="btn btn-magenta">
+                        <i class="bi bi-save"></i> Guardar Pago
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const aplicarIva = document.getElementById('aplicar_iva');
+        const totalDisplay = document.getElementById('total_a_pagar_display');
+        const totalHidden = document.getElementById('total_a_pagar_hidden');
+        const costoBaseDisplay = document.getElementById('costo_base_display');
+        const costoOriginalHidden = document.getElementById('costo_original_hidden');
+        const totalAdeudosHidden = document.getElementById('total_adeudos_hidden');
+        const idPaqueteSelect = document.getElementById('id_paquete');
+        
+        const totalAdeudos = parseFloat(totalAdeudosHidden.value);
+        const totalAnticipos = parseFloat(document.querySelector('input[name="total_anticipos"]').value);
+        const esSubsecuente = <?= json_encode($es_subsecuente) ?>;
+        
+        const singlePaymentContainer = document.getElementById('single_payment_container');
+        const multiPaymentContainer = document.getElementById('multi_payment_container');
+        
+        const metodoPagoSingle = document.getElementById('metodo_pago');
+        const montoPagoSingle = document.getElementById('monto_pago');
+        const referenciaGroupSingle = document.getElementById('referencia_group');
+        const referenciaInputSingle = document.getElementById('referencia');
+
+        const addPaymentRowBtn = document.getElementById('add_payment_row');
+        const paymentRowsContainer = document.getElementById('payment_rows_container');
+        
+        function isEndOfMonth() {
+            const today = new Date();
+            const lastDayOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+            const daysRemaining = lastDayOfMonth.getDate() - today.getDate();
+            return daysRemaining < 2;
+        }
+
+        function updatePaymentMethodSelectionMulti() {
+            const ivaChecked = aplicarIva.checked;
+            const endOfMonth = isEndOfMonth();
+            const selectedMethods = new Set();
+            
+            // Get all selected methods
+            document.querySelectorAll('.metodo-pago-multi').forEach(select => {
+                if (select.value) {
+                    selectedMethods.add(select.value);
+                }
+            });
+
+            // Update each select dropdown
+            document.querySelectorAll('.metodo-pago-multi').forEach(select => {
+                const currentMethod = select.value;
+                
+                select.querySelectorAll('option').forEach(option => {
+                    // Reset disabled state first
+                    option.disabled = false;
+                    
+                    // If IVA is checked, disable Efectivo
+                    if (ivaChecked && option.value === 'Efectivo') {
+                        option.disabled = true;
+                    }
+                    
+                    // If end of month, disable Credito and Debito
+                    if (endOfMonth && (option.value === 'Credito' || option.value === 'Debito')) {
+                        option.disabled = true;
+                    }
+                    
+                    // Disable already selected methods (except current)
+                    if (option.value && selectedMethods.has(option.value) && option.value !== currentMethod) {
+                        option.disabled = true;
+                    }
+                });
+            });
+        }
+        
+        function updatePaymentOptions() {
+            const ivaChecked = aplicarIva.checked;
+            const endOfMonth = isEndOfMonth();
+            
+            if (ivaChecked) {
+                // When IVA is checked, remove Efectivo and allow only one other method
+                metodoPagoSingle.innerHTML = '';
+                let optionsHtml;
+                if (endOfMonth) {
+                    // Two days before month-end, only Transferencia available
+                    optionsHtml = `<option value="Transferencia">Transferencia</option>`;
+                } else {
+                    // Normal case: Transferencia, Credito, Debito (no Efectivo)
+                    optionsHtml = `
+                        <option value="" disabled selected>Seleccione método</option>
+                        <option value="Transferencia">Transferencia</option>
+                        <option value="Credito">Crédito</option>
+                        <option value="Debito">Débito</option>
+                    `;
+                }
+                metodoPagoSingle.innerHTML = optionsHtml;
+                if (endOfMonth) {
+                    metodoPagoSingle.value = 'Transferencia';
+                }
+                toggleReferenciaSingle();
+            } else {
+                // When IVA is not checked, show all options but disable Credito/Debito if end of month
+                let optionsHtml = `<option value="" disabled selected>Seleccione método</option>`;
+                optionsHtml += `<option value="Efectivo">Efectivo</option>`;
+                optionsHtml += `<option value="Transferencia">Transferencia</option>`;
+                
+                if (!endOfMonth) {
+                    optionsHtml += `<option value="Credito">Crédito</option>`;
+                    optionsHtml += `<option value="Debito">Débito</option>`;
+                }
+                
+                metodoPagoSingle.innerHTML = optionsHtml;
+                toggleReferenciaSingle();
+            }
+            
+            updatePaymentMethodSelectionMulti();
+        }
+
+        function actualizarMontos() {
+            if (idPaqueteSelect && idPaqueteSelect.value) {
+                const selectedOption = idPaqueteSelect.options[idPaqueteSelect.selectedIndex];
+                const costoPaquete = parseFloat(selectedOption.dataset.costo_total);
+                const costoFinal = costoPaquete - totalAnticipos;
+    
+                costoOriginalHidden.value = costoPaquete.toFixed(2);
+                costoBaseDisplay.value = `$${costoPaquete.toFixed(2)}`;
+                let total = Math.max(0, costoFinal);
+                if (aplicarIva.checked) {
+                    total = total * 1.16;
+                }
+                totalDisplay.value = `$${total.toFixed(2)}`;
+                totalHidden.value = total.toFixed(2);
+                montoPagoSingle.value = total.toFixed(2);
+            } else {
+                const costoBaseOriginal = parseFloat(costoOriginalHidden.value);
+                let total = costoBaseOriginal - totalAnticipos + totalAdeudos;
+                total = Math.max(0, total);
+                if (aplicarIva.checked) {
+                    total = total * 1.16;
+                }
+                totalDisplay.value = `$${total.toFixed(2)}`;
+                totalHidden.value = total.toFixed(2);
+                montoPagoSingle.value = total.toFixed(2);
+            }
+        }
+
+        function calcularTotal() {
+            let costoBase;
+            if (idPaqueteSelect && idPaqueteSelect.value) {
+                const selectedOption = idPaqueteSelect.options[idPaqueteSelect.selectedIndex];
+                costoBase = parseFloat(selectedOption.dataset.costo_total);
+            } else {
+                costoBase = parseFloat(costoOriginalHidden.value);
+            }
+
+            let total = costoBase - totalAnticipos + totalAdeudos;
+            total = Math.max(0, total);
+
+            if (aplicarIva.checked) {
+                total = total * 1.16;
+            }
+
+            totalDisplay.value = `$${total.toFixed(2)}`;
+            totalHidden.value = total.toFixed(2);
+            montoPagoSingle.value = total.toFixed(2);
+            updateTotalMultiPayment();
+        }
+        
+        function updateTotalMultiPayment() {
+            let currentTotal = 0;
+            document.querySelectorAll('.monto-pago-multi').forEach(input => {
+                currentTotal += parseFloat(input.value) || 0;
+            });
+            const totalToPay = parseFloat(totalHidden.value);
+            const remaining = totalToPay - currentTotal;
+        }
+
+        function togglePaymentMode() {
+            if (aplicarIva.checked) {
+                singlePaymentContainer.style.display = 'block';
+                multiPaymentContainer.style.display = 'none';
+                
+                montoPagoSingle.removeAttribute('disabled');
+                metodoPagoSingle.removeAttribute('disabled');
+                
+                document.querySelectorAll('.metodo-pago-multi, .monto-pago-multi, .referencia-multi').forEach(el => el.setAttribute('disabled', 'disabled'));
+            } else {
+                singlePaymentContainer.style.display = 'none';
+                multiPaymentContainer.style.display = 'block';
+
+                document.querySelectorAll('.metodo-pago-multi, .monto-pago-multi, .referencia-multi').forEach(el => el.removeAttribute('disabled'));
+                
+                montoPagoSingle.setAttribute('disabled', 'disabled');
+                metodoPagoSingle.setAttribute('disabled', 'disabled');
+
+                if (paymentRowsContainer.children.length === 0) {
+                    addPaymentRow();
+                }
+                
+                // Update existing payment rows with new options
+                document.querySelectorAll('.metodo-pago-multi').forEach(select => {
+                    const currentValue = select.value;
+                    const ivaChecked = aplicarIva.checked;
+                    const endOfMonth = isEndOfMonth();
+                    
+                    let optionsHtml = `<option value="" disabled ${!currentValue ? 'selected' : ''}>Seleccione</option>`;
+                    
+                    if (!ivaChecked) {
+                        optionsHtml += `<option value="Efectivo" ${currentValue === 'Efectivo' ? 'selected' : ''}>Efectivo</option>`;
+                    }
+                    
+                    optionsHtml += `<option value="Transferencia" ${currentValue === 'Transferencia' ? 'selected' : ''}>Transferencia</option>`;
+                    
+                    if (!endOfMonth) {
+                        optionsHtml += `<option value="Credito" ${currentValue === 'Credito' ? 'selected' : ''}>Crédito</option>`;
+                        optionsHtml += `<option value="Debito" ${currentValue === 'Debito' ? 'selected' : ''}>Débito</option>`;
+                    }
+                    
+                    select.innerHTML = optionsHtml;
+                });
+            }
+            
+            updatePaymentOptions();
+            calcularTotal();
+            toggleReferenciaSingle();
+            updateRemoveButtons();
+        }
+
+        // Función eliminada - usando solo el event listener simple
+
+        function addPaymentRow() {
+            const newRow = document.createElement('div');
+            newRow.classList.add('payment-row', 'row', 'align-items-end', 'mt-2');
+            
+            const rowId = paymentRowsContainer.querySelectorAll('.payment-row').length;
+            const ivaChecked = aplicarIva.checked;
+            const endOfMonth = isEndOfMonth();
+            
+            // Build options based on current state
+            let optionsHtml = `<option value="" disabled selected>Seleccione</option>`;
+            
+            if (!ivaChecked) {
+                optionsHtml += `<option value="Efectivo">Efectivo</option>`;
+            }
+            
+            optionsHtml += `<option value="Transferencia">Transferencia</option>`;
+            
+            if (!endOfMonth) {
+                optionsHtml += `<option value="Credito">Crédito</option>`;
+                optionsHtml += `<option value="Debito">Débito</option>`;
+            }
+
+            newRow.innerHTML = `
+                <div class="col-md-3">
+                    <label class="form-label">Método</label>
+                    <select class="form-select form-select-sm metodo-pago-multi" name="metodo_pago_multi[${rowId}]" required>
+                        ${optionsHtml}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Monto</label>
+                    <input type="number" step="0.01" class="form-control form-control-sm monto-pago-multi" name="monto_pago_multi[${rowId}]" required>
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label">Referencia</label>
+                    <input type="text" class="form-control form-control-sm referencia-multi" name="referencia_multi[${rowId}]">
+                </div>
+                <div class="col-md-1 text-end">
+                    <button type="button" class="btn btn-sm btn-outline-danger remove-payment-row"><i class="bi bi-x-circle"></i></button>
+                </div>
+            `;
+            
+            paymentRowsContainer.appendChild(newRow);
+
+            newRow.querySelector('.metodo-pago-multi').addEventListener('change', (e) => {
+                toggleReferenciaMulti(newRow);
+                updatePaymentMethodSelectionMulti();
+                
+                // If IVA is checked and a method is selected, fill with total amount
+                if (aplicarIva.checked && e.target.value) {
+                    const montoInput = newRow.querySelector('.monto-pago-multi');
+                    montoInput.value = parseFloat(totalHidden.value).toFixed(2);
+                    updateTotalMultiPayment();
+                }
+            });
+            newRow.querySelector('.monto-pago-multi').addEventListener('input', updateTotalMultiPayment);
+            newRow.querySelector('.remove-payment-row').addEventListener('click', () => {
+                newRow.remove();
+                updateRemoveButtons();
+                updatePaymentMethodSelectionMulti();
+                updateTotalMultiPayment();
+            });
+
+            updateRemoveButtons();
+            updatePaymentMethodSelectionMulti();
+            updateTotalMultiPayment();
+        }
+
+        function updateRemoveButtons() {
+            const rows = paymentRowsContainer.querySelectorAll('.payment-row');
+            if (rows.length > 1) {
+                rows.forEach(row => row.querySelector('.remove-payment-row').style.display = 'block');
+            } else if (rows.length === 1) {
+                rows[0].querySelector('.remove-payment-row').style.display = 'none';
+            }
+        }
+        
+        if (idPaqueteSelect) {
+            idPaqueteSelect.addEventListener('change', calcularTotal);
+        }
+        aplicarIva.addEventListener('change', togglePaymentMode);
+        // Función para manejar el campo de referencia en modo single
+        function toggleReferenciaSingle() {
+            if (!metodoPagoSingle || !referenciaInputSingle) {
+                return;
+            }
+            
+            const isEfectivo = metodoPagoSingle.value === 'Efectivo';
+            
+            if (isEfectivo) {
+                referenciaInputSingle.setAttribute('disabled', 'disabled');
+                referenciaInputSingle.removeAttribute('required');
+                referenciaInputSingle.value = '';
+                referenciaInputSingle.placeholder = 'No requerido para efectivo';
+            } else {
+                referenciaInputSingle.removeAttribute('disabled');
+                referenciaInputSingle.setAttribute('required', 'required');
+                referenciaInputSingle.placeholder = '';
+            }
+        }
+        
+        // Función para manejar el campo de referencia en modo multi
+        function toggleReferenciaMulti(paymentRow) {
+            if (!paymentRow) return;
+            
+            const metodoPagoSelect = paymentRow.querySelector('.metodo-pago-multi');
+            const referenciaInput = paymentRow.querySelector('.referencia-multi');
+            
+            if (!metodoPagoSelect || !referenciaInput) return;
+            
+            const isEfectivo = metodoPagoSelect.value === 'Efectivo';
+            
+            if (isEfectivo) {
+                referenciaInput.setAttribute('disabled', 'disabled');
+                referenciaInput.removeAttribute('required');
+                referenciaInput.value = '';
+                referenciaInput.placeholder = 'No requerido para efectivo';
+            } else {
+                referenciaInput.removeAttribute('disabled');
+                if (metodoPagoSelect.value) {
+                    referenciaInput.setAttribute('required', 'required');
+                }
+                referenciaInput.placeholder = '';
+            }
+        }
+        
+        // Event listeners para modo single
+        if (metodoPagoSingle) {
+            metodoPagoSingle.addEventListener('change', toggleReferenciaSingle);
+        }
+        
+        // Inicializar campos de referencia en filas existentes del modo multi
+        document.querySelectorAll('.payment-row').forEach(row => {
+            const metodoPagoSelect = row.querySelector('.metodo-pago-multi');
+            if (metodoPagoSelect) {
+                toggleReferenciaMulti(row);
+            }
+        });
+        
+        addPaymentRowBtn.addEventListener('click', addPaymentRow);
+
+        paymentRowsContainer.addEventListener('change', (e) => {
+            if (e.target.classList.contains('metodo-pago-multi')) {
+                toggleReferenciaMulti(e.target.closest('.payment-row'));
+                updatePaymentMethodSelectionMulti();
+                
+                // If IVA is checked and a method is selected, fill with total amount
+                if (aplicarIva.checked && e.target.value) {
+                    const montoInput = e.target.closest('.payment-row').querySelector('.monto-pago-multi');
+                    montoInput.value = parseFloat(totalHidden.value).toFixed(2);
+                    updateTotalMultiPayment();
+                }
+            }
+        });
+        
+        paymentRowsContainer.addEventListener('input', (e) => {
+            if (e.target.classList.contains('monto-pago-multi')) {
+                updateTotalMultiPayment();
+            }
+        });
+
+        paymentRowsContainer.addEventListener('click', (e) => {
+            if (e.target.classList.contains('remove-payment-row') || e.target.closest('.remove-payment-row')) {
+                const row = e.target.closest('.payment-row');
+                row.remove();
+                updateRemoveButtons();
+                updatePaymentMethodSelectionMulti();
+                updateTotalMultiPayment();
+            }
+        });
+
+        document.getElementById('payment_form').addEventListener('submit', function(e) {
+            const totalPagar = parseFloat(totalHidden.value);
+            const proximaCitaConfirmada = document.getElementById('proxima_cita_confirmada').value === '1';
+            const ivaChecked = aplicarIva.checked;
+            
+            if (!proximaCitaConfirmada && !esSubsecuente) {
+                alert('No existe cita generada. Debe generar una.');
+                e.preventDefault();
+                return;
+            }
+            
+            if (ivaChecked && totalAdeudos > 0) {
+                if (!confirm(`Este paciente tiene adeudos. ¿Deseas facturar y saldarlos?`)) {
+                    e.preventDefault();
+                    return;
+                }
+            }
+
+            let sumaPagos = 0;
+
+            if (ivaChecked) {
+                sumaPagos = parseFloat(montoPagoSingle.value) || 0;
+                if (Math.abs(sumaPagos - totalPagar) > 0.01) {
+                    alert('Con el IVA activado, el pago debe ser por el monto completo.');
+                    e.preventDefault();
+                    return;
+                }
+            } else {
+                document.querySelectorAll('.monto-pago-multi').forEach(input => {
+                    sumaPagos += parseFloat(input.value) || 0;
+                });
+                
+                const diferencia = totalPagar - sumaPagos;
+                
+                if (diferencia > 0.01) {
+                    const confirmacion = confirm(`La suma de los pagos (${sumaPagos.toFixed(2)}) es menor al total a pagar (${totalPagar.toFixed(2)}). Esto generará un adeudo de $${diferencia.toFixed(2)}. ¿Deseas continuar?`);
+                    if (!confirmacion) {
+                        e.preventDefault();
+                        return;
+                    }
+                } else if (diferencia < -0.01) {
+                    const anticipo = Math.abs(diferencia);
+                    const confirmacion = confirm(`La suma de los pagos (${sumaPagos.toFixed(2)}) es mayor al total a pagar (${totalPagar.toFixed(2)}). Esto generará un anticipo de $${anticipo.toFixed(2)}. ¿Deseas continuar?`);
+                    if (!confirmacion) {
+                        e.preventDefault();
+                        return;
+                    }
+                }
+            }
+        });
+
+        calcularTotal();
+        togglePaymentMode();
+    });
+    
+    // Función para confirmar cancelación del proceso
+    function confirmarCancelacion(idNota) {
+        const mensaje = '¿Está seguro de que desea cancelar el proceso de pago de este paciente?\n\n' +
+                       'Esta acción:\n' +
+                       '• Cancelará la nota de venta actual\n' +
+                       '• Requerirá un motivo de cancelación\n' +
+                       '• NO generará una nueva cita\n\n' +
+                       '¿Desea continuar?';
+        
+        if (confirm(mensaje)) {
+            window.location.href = 'cancelar_proceso.php?id_nota=' + idNota;
+        }
+    }
+</script>
+
+</body>
+</html>
+
+===================== actionspagar/pagar_nota.php ====================
+<?php
+session_start();
+include '../includes/seguridad.php';
+include '../includes/conexion.php';
+include '../includes/filtrado_datos.php';
+
+// Verificar que se recibieron los datos necesarios
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['accion']) || $_POST['accion'] !== 'guardar_pago') {
+    $_SESSION['mensaje'] = ['tipo' => 'danger', 'texto' => 'Acceso no válido.'];
+    header("Location: ../listado_nota_venta.php");
+    exit();
+}
+
+// Obtener y validar datos básicos
+$id_nota_venta = filter_var($_POST['id_nota_venta'], FILTER_VALIDATE_INT);
+$id_paciente = filter_var($_POST['id_paciente'], FILTER_VALIDATE_INT);
+$id_terapeuta = filter_var($_POST['id_terapeuta'], FILTER_VALIDATE_INT);
+$costo_original = filter_var($_POST['costo_original'], FILTER_VALIDATE_FLOAT);
+$total_adeudos = filter_var($_POST['total_adeudos'], FILTER_VALIDATE_FLOAT) ?: 0;
+$total_anticipos = filter_var($_POST['total_anticipos'], FILTER_VALIDATE_FLOAT) ?: 0;
+$total_a_pagar = filter_var($_POST['total_a_pagar'], FILTER_VALIDATE_FLOAT);
+
+// Validar datos obligatorios
+if (!$id_nota_venta || !$id_paciente || !$id_terapeuta || $costo_original === false || $total_a_pagar === false) {
+    $_SESSION['mensaje'] = ['tipo' => 'danger', 'texto' => 'Datos incompletos o inválidos.'];
+    header("Location: ../pagar.php?id=" . $id_nota_venta);
+    exit();
+}
+
+// Verificar que la nota de venta existe
+$sql_verify_nota = "SELECT id_nota, id_cita, id_sede FROM nota_venta WHERE id_nota = ?";
+$stmt_verify = $conn->prepare($sql_verify_nota);
+$stmt_verify->bind_param("i", $id_nota_venta);
+$stmt_verify->execute();
+$nota_datos = $stmt_verify->get_result()->fetch_assoc();
+
+if (!$nota_datos) {
+    $_SESSION['mensaje'] = ['tipo' => 'danger', 'texto' => 'Nota de venta no encontrada.'];
+    header("Location: ../listado_nota_venta.php");
+    exit();
+}
+
+// Obtener datos opcionales
+$id_paquete = !empty($_POST['id_paquete']) ? filter_var($_POST['id_paquete'], FILTER_VALIDATE_INT) : null;
+$aplicar_iva = isset($_POST['aplicar_iva']) && $_POST['aplicar_iva'] == '1';
+$proxima_cita_confirmada = isset($_POST['proxima_cita_confirmada']) ? filter_var($_POST['proxima_cita_confirmada'], FILTER_VALIDATE_INT) : 0;
+
+// Calcular IVA solo del total a pagar (no de la suma de pagos)
+$iva_calculado = 0;
+if ($aplicar_iva) {
+    $iva_calculado = $total_a_pagar * 0.16; // 16% de IVA solo del total
+}
+
+// Procesar métodos de pago
+$metodos_pago = [];
+$total_pagos = 0;
+
+// Verificar si se usó modo single o multi
+if ($aplicar_iva && isset($_POST['metodo_pago']) && is_array($_POST['metodo_pago'])) {
+    // Modo single (IVA marcado)
+    for ($i = 0; $i < count($_POST['metodo_pago']); $i++) {
+        if (!empty($_POST['metodo_pago'][$i])) {
+            $metodo = filtrar_input($_POST['metodo_pago'][$i]);
+            $monto = filter_var($_POST['monto_pago'][$i], FILTER_VALIDATE_FLOAT);
+            $referencia = !empty($_POST['referencia'][$i]) ? filtrar_input($_POST['referencia'][$i]) : null;
+            
+            if ($metodo && $monto !== false && $monto > 0) {
+                $metodos_pago[] = [
+                    'metodo' => $metodo,
+                    'monto' => $monto,
+                    'referencia' => $referencia
+                ];
+                $total_pagos += $monto;
+            }
+        }
+    }
+} else {
+    // Modo multi (IVA no marcado)
+    if (isset($_POST['metodo_pago_multi']) && is_array($_POST['metodo_pago_multi'])) {
+        for ($i = 0; $i < count($_POST['metodo_pago_multi']); $i++) {
+            if (!empty($_POST['metodo_pago_multi'][$i])) {
+                $metodo = filtrar_input($_POST['metodo_pago_multi'][$i]);
+                $monto = filter_var($_POST['monto_pago_multi'][$i], FILTER_VALIDATE_FLOAT);
+                $referencia = !empty($_POST['referencia_multi'][$i]) ? filtrar_input($_POST['referencia_multi'][$i]) : null;
+                
+                if ($metodo && $monto !== false && $monto > 0) {
+                    $metodos_pago[] = [
+                        'metodo' => $metodo,
+                        'monto' => $monto,
+                        'referencia' => $referencia
+                    ];
+                    $total_pagos += $monto;
+                }
+            }
+        }
+    }
+}
+
+// Validar que se haya ingresado al menos un método de pago
+if (empty($metodos_pago)) {
+    $_SESSION['mensaje'] = ['tipo' => 'danger', 'texto' => 'Debe ingresar al menos un método de pago válido.'];
+    header("Location: ../pagar.php?id=" . $id_nota_venta);
+    exit();
+}
+
+// Iniciar transacción
+$conn->begin_transaction();
+
+try {
+    // Calcular diferencia entre pagos y total a pagar
+    $diferencia = $total_pagos - $total_a_pagar;
+    
+    // Organizar pagos por método
+    $efectivo = 0;
+    $tarjetad = 0; // Débito
+    $tarjetac = 0; // Crédito
+    $transferencia = 0;
+    $referenciad = null;
+    $referenciac = null;
+    $referenciat = null;
+    
+    foreach ($metodos_pago as $pago) {
+        switch ($pago['metodo']) {
+            case 'Efectivo':
+                $efectivo += $pago['monto'];
+                break;
+            case 'Debito':
+                $tarjetad += $pago['monto'];
+                if ($pago['referencia']) $referenciad = $pago['referencia'];
+                break;
+            case 'Credito':
+                $tarjetac += $pago['monto'];
+                if ($pago['referencia']) $referenciac = $pago['referencia'];
+                break;
+            case 'Transferencia':
+                $transferencia += $pago['monto'];
+                if ($pago['referencia']) $referenciat = $pago['referencia'];
+                break;
+        }
+    }
+    
+    // Calcular total e IVA para la base de datos
+    $total_para_db = $total_pagos;
+    $iva_para_db = 0;
+    $facturar = $aplicar_iva ? 1 : 0;
+
+    if ($aplicar_iva) {
+        // Si se factura, el total a pagar es el monto bruto. Lo desglosamos.
+        $total_para_db = $total_a_pagar / 1.16; // Subtotal
+        $iva_para_db = ($total_a_pagar * 16) / 116; // IVA
+    }
+
+    // Insertar en la tabla pagar con la estructura correcta
+    $sql_pago = "INSERT INTO pagar (
+        id_origen, id_nota, id_paciente, id_terapeuta, id_cita, id_sede,
+        efectivo, tarjetad, tarjetac, transferencia,
+        referenciad, referenciac, referenciat,
+        total_pago, iva, facturar, activo
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)";
+    
+    $stmt_pago = $conn->prepare($sql_pago);
+    $id_origen = 1; // 1 = Pago desde nota de venta
+    
+    $stmt_pago->bind_param(
+        "iiiiiddddsssddii",
+        $id_origen, 
+        $id_nota_venta, 
+        $id_paciente, 
+        $id_terapeuta, 
+        $nota_datos['id_cita'], 
+        $nota_datos['id_sede'],
+        $efectivo, 
+        $tarjetad, 
+        $tarjetac, 
+        $transferencia,
+        $referenciad, 
+        $referenciac, 
+        $referenciat,
+        $total_para_db, 
+        $iva_para_db, 
+        $facturar
+    );
+    
+    if (!$stmt_pago->execute()) {
+        throw new Exception("Error al insertar el pago: " . $stmt_pago->error);
+    }
+    
+    $id_pago_insertado = $conn->insert_id;
+    
+    // Manejar anticipos o adeudos según la diferencia
+    if ($diferencia > 0.01) {
+        // Hay un anticipo (se pagó más de lo debido)
+        $sql_anticipo = "INSERT INTO anticipo (
+            id_paciente, id_origen, referencia, efectivo, tarjetac, tarjetad, 
+            transferencia, referenciac, referenciad, referenciat, 
+            total, id_pago, id_nota, activo
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)";
+        
+        $stmt_anticipo = $conn->prepare($sql_anticipo);
+        $referencia_anticipo = "ANTICIPO-NV-" . $id_nota_venta;
+        $id_origen_anticipo = 1; // Origen: Nota de venta
+        
+        $stmt_anticipo->bind_param(
+            "iisddddsssdii", 
+            $id_paciente, 
+            $id_origen_anticipo, 
+            $referencia_anticipo, 
+            0, 0, 0, // efectivo, tarjetac, tarjetad
+            $diferencia, // transferencia (asumimos que el anticipo se maneja como transferencia)
+            null, null, $referencia_anticipo, // referencias
+            $diferencia, 
+            $id_pago_insertado, 
+            $id_nota_venta
+        );
+        
+        if (!$stmt_anticipo->execute()) {
+            throw new Exception("Error al insertar anticipo: " . $stmt_anticipo->error);
+        }
+        
+    } elseif ($diferencia < -0.01) {
+        // Hay un adeudo (se pagó menos de lo debido)
+        $adeudo_monto = abs($diferencia);
+        $sql_adeudo = "INSERT INTO adeudo (
+            id_paciente, id_nota, id_pago, id_origen, referencia, monto, activo
+        ) VALUES (?, ?, ?, ?, ?, ?, 1)";
+        
+        $stmt_adeudo = $conn->prepare($sql_adeudo);
+        $referencia_adeudo = "ADEUDO-NV-" . $id_nota_venta;
+        $id_origen_adeudo = 1; // Origen: Nota de venta
+        
+        $stmt_adeudo->bind_param(
+            "iiisd", 
+            $id_paciente, 
+            $id_nota_venta, 
+            $id_pago_insertado, 
+            $id_origen_adeudo, 
+            $referencia_adeudo, 
+            $adeudo_monto
+        );
+        
+        if (!$stmt_adeudo->execute()) {
+            throw new Exception("Error al insertar adeudo: " . $stmt_adeudo->error);
+        }
+    }
+    
+    // Actualizar el estado de la nota de venta a "Cobrada" (id_estadonv = 3)
+    $sql_update_nota = "UPDATE nota_venta SET id_estadonv = 3 WHERE id_nota = ?";
+    $stmt_update = $conn->prepare($sql_update_nota);
+    $stmt_update->bind_param("i", $id_nota_venta);
+    
+    if (!$stmt_update->execute()) {
+        throw new Exception("Error al actualizar nota de venta: " . $stmt_update->error);
+    }
+    
+    // Actualizar el estado de la cita vinculada a esta nota de venta (id_estadoc = 5 = COMPLETA)
+    if ($nota_datos['id_cita']) {
+        $sql_update_cita = "UPDATE cita SET id_estadoc = 5 WHERE id_cita = ?";
+        $stmt_update_cita = $conn->prepare($sql_update_cita);
+        $stmt_update_cita->bind_param("i", $nota_datos['id_cita']);
+        
+        if (!$stmt_update_cita->execute()) {
+            throw new Exception("Error al actualizar cita: " . $stmt_update_cita->error);
+        }
+    }
+
+    // --- INICIO: Generar siguiente cita si es subsecuente ---
+    if ($nota_datos['id_cita']) {
+        $sql_datos_cita = "SELECT * FROM cita WHERE id_cita = ?";
+        $stmt_datos_cita = $conn->prepare($sql_datos_cita);
+        $stmt_datos_cita->bind_param("i", $nota_datos['id_cita']);
+        $stmt_datos_cita->execute();
+        $cita_pagada = $stmt_datos_cita->get_result()->fetch_assoc();
+
+        if ($cita_pagada && !empty($cita_pagada['id_frec']) && $cita_pagada['id_sesion'] == 1) { // Solo si es subsecuente
+            // Calcular nueva fecha según frecuencia
+            $nueva_fecha = $cita_pagada['fecha'];
+            switch ($cita_pagada['id_frec']) {
+                case 1: $nueva_fecha = date('Y-m-d', strtotime($cita_pagada['fecha'] . ' +7 days')); break;
+                case 2: $nueva_fecha = date('Y-m-d', strtotime($cita_pagada['fecha'] . ' +14 days')); break;
+                case 3: $nueva_fecha = date('Y-m-d', strtotime($cita_pagada['fecha'] . ' +28 days')); break;
+            }
+
+            // Crear nueva cita subsecuente
+            $sql_nueva_cita = "INSERT INTO cita (
+                id_terapeuta, id_paciente, id_sede, fecha, id_hora, 
+                id_frec, id_tipoterapia, id_mod, costo, id_estadoc, 
+                id_sesion, id_nota, disponible, id_cita_original
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, 0, 0, ?)";
+            
+            $stmt_nueva_cita = $conn->prepare($sql_nueva_cita);
+            $stmt_nueva_cita->bind_param("iissiiidiii", 
+                $cita_pagada['id_terapeuta'],
+                $cita_pagada['id_paciente'],
+                $cita_pagada['id_sede'],
+                $nueva_fecha,
+                $cita_pagada['id_hora'],
+                $cita_pagada['id_frec'],
+                $cita_pagada['id_tipoterapia'],
+                $cita_pagada['id_mod'],
+                $cita_pagada['costo'],
+                $cita_pagada['id_sesion'],
+                $nota_datos['id_cita'] // La cita original es la que se acaba de pagar
+            );
+            
+            if (!$stmt_nueva_cita->execute()) {
+                throw new Exception("Error al crear nueva cita: " . $stmt_nueva_cita->error);
+            }
+        }
+    }
+    // --- FIN: Generar siguiente cita ---
+    
+    $conn->commit();
+    
+    $mensaje_diferencia = '';
+    if ($diferencia > 0.01) {
+        $mensaje_diferencia = ' Se generó un anticipo de $' . number_format($diferencia, 2);
+    } elseif ($diferencia < -0.01) {
+        $mensaje_diferencia = ' Se generó un adeudo de $' . number_format(abs($diferencia), 2);
+    }
+    
+    $_SESSION['mensaje'] = [
+        'tipo' => 'success', 
+        'texto' => 'Pago registrado correctamente. Total pagado: $' . number_format($total_pagos, 2) . 
+                   ($aplicar_iva ? ' (IVA incluido: $' . number_format($iva_calculado, 2) . ')' : '') . 
+                   $mensaje_diferencia
+    ];
+    
+    header("Location: ../listado_nota_venta.php");
+    exit();
+    
+} catch (Exception $e) {
+    $conn->rollback();
+    
+    $_SESSION['mensaje'] = [
+        'tipo' => 'danger', 
+        'texto' => 'Error al procesar el pago: ' . $e->getMessage()
+    ];
+    
+    header("Location: ../pagar.php?id=" . $id_nota_venta);
+    exit();
+}
+?>
